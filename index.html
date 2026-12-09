@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>长征十号乙 CZ-10B · 在架待发状态 3D 科普模型</title>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/controls/OrbitControls.js": "./vendor/jsm/controls/OrbitControls.js",
+  "three/addons/utils/BufferGeometryUtils.js": "./vendor/jsm/utils/BufferGeometryUtils.js"
+} }
+</script>
+<link rel="stylesheet" href="./styles.css?v=118" />   <!-- 此前误写成 main.js：样式表从未被加载，HUD 全程是浏览器默认裸样式 -->
+<!-- 内联图标：省一次请求，也消掉控制台里那条与项目无关却每次都干扰判断的 favicon 404 -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b2430'/><path d='M16 4c3.6 3.9 5.4 8.2 5.4 12.4 0 4-2.1 7-5.4 8.6-3.3-1.6-5.4-4.6-5.4-8.6C10.6 12.2 12.4 7.9 16 4z' fill='%23eef3f8'/><path d='M16 20l4.2 5.6h-8.4z' fill='%23ff7a2f'/></svg>" />
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<header class="hud-top">
+  <h1>长征十号乙 CZ-10B · 在架待发状态</h1>
+  <p class="sub">3D 科普仿真模型｜拖拽旋转 · 滚轮缩放 · 一键点火看起飞</p>
+</header>
+
+<div id="watermark">示意比例 · 非官方尺寸（尺寸待核定）</div>
+
+<div id="hint">左键拖拽 = 旋转视角 ｜ 滚轮 = 缩放 ｜ 右键 = 平移 ｜ 空格 = 点火 ｜ Esc = 复位</div>
+
+<div id="phasebar"><span id="phase"></span></div>
+<div id="countdown"></div>
+
+<nav class="hud-views">
+  <button data-view="overview" aria-label="全景机位">全景</button>
+  <button data-view="sideStd" aria-label="侧面标准照">侧面</button>
+  <button data-view="towerNear" aria-label="塔架近景">塔架</button>
+  <button data-view="engineClose" aria-label="箭尾特写">箭尾</button>
+  <button data-view="lookUp" aria-label="塔顶仰视">仰视</button>
+  <button data-view="birdseye" aria-label="高空俯视">俯视</button>
+  <button data-view="armClose" aria-label="脐带摆杆特写">臂架</button>
+  <button data-view="marksUpper" aria-label="整流罩上的五星红旗特写">国旗</button>
+  <button data-view="marksLower" aria-label="芯级「中国航天」竖排大字与圆标特写">字样</button>
+</nav>
+
+<!-- 事件字幕（P-03=B）：只写通识解释，不出现任何时刻或数值 -->
+<div id="caption" aria-live="polite"></div>
+
+<!-- 流程分段进度（P-03=B）：按事件分段高亮，不标注时间 -->
+<div id="progress" aria-label="发射流程进度（示意顺序）"><div class="segs" id="segs"></div></div>
+
+<aside id="cards" hidden aria-label="部件讲解">
+  <div class="cards-head"><b>部件讲解</b><span class="tip">（点箭体任意部位也可查看该部件说明）</span>
+    <button id="btn-cards-close" aria-label="关闭讲解">×</button></div>
+  <div class="cards-body" id="cardsBody"></div>
+</aside>
+
+<div class="hud-actions">
+  <button id="btn-cards" aria-label="展开部件讲解">讲解</button>
+  <button id="btn-reset" aria-label="复位到在架状态">复位</button>
+  <button id="btn-ignite" aria-label="点火起飞">点 火</button>
+  <button id="btn-sound" aria-label="音效开关（默认静音）" aria-pressed="false">🔇 音效</button>
+  <!-- D-22：无人值守循环改为默认关闭。复位后停住，不再"跑完自己再来一发" -->
+  <button id="btn-loop" aria-label="无人值守自动重播（默认关闭：复位后停住，不再循环）" aria-pressed="false">🔁 循环关</button>
+</div>
+
+<!-- 塔架：P-16 素材（img/11、img/12）到位后按照片判读重做；场地仍为示意布局（P-17 未提供） -->
+<div id="sitenote">塔架形态依据<b>现场照片判读</b>（非官方尺寸）｜场地布局为示意｜时序为演示用假设</div>
+
+<script type="module" src="./src/main.js?v=118"></script>
+</body>
+</html>

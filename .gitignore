@@ -1,0 +1,12 @@
+
+# oMLX TTS 合成缓存（本地产物，不入库）
+tools/.tts_cache/
+
+# 取证服务 pidfile（本地产物，不入库）
+tools/.shot_server.pid
+
+# 星舰项目（已于 2026-12-09 清除，防旧文件回流）
+starship/
+docs/starship-*
+shots/ss_*
+shots/starship-contact-sheet.png
